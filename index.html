@@ -540,6 +540,7 @@
                 <button type="button" onClick="{{ t.open }}" style="display:flex; align-items:center; gap:12px; min-width:0; flex:1; padding:0; border:0; background:transparent; text-align:left; font:inherit; color:inherit; cursor:pointer;">
                   <span style="{{ t.iconStyle }}">{{ t.icon }}</span>
                   <span style="min-width:0; font-family:'Gowun Dodum',sans-serif; font-size:15px; color:#5a4226; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ t.title }}</span>
+                  <span style="{{ t.recStyle }}">추천</span>
                 </button>
                 <a href="{{ t.dl }}" download="{{ t.dlName }}" aria-label="소장" style="flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:9px; border:1px solid rgba(150,115,65,.35); background:rgba(255,250,240,.7); text-decoration:none;" style-hover="background:#fff;"><img src="assets/audio/down.png" alt="" style="width:17px; height:17px; object-fit:contain;"></a>
               </div>
@@ -635,6 +636,7 @@ class Component extends DCLogic {
     { cap: '봄의 들판', path: 'assets/illustrations/Mountain_Spring1.png' },
   ];
 
+  REC = ['패배의 장미', '첫 만남 그 겨울', '아카데미의 비밀', '던전 탐험'];
   TRACKS = [
     'assets/audio/엔딩크레딧.ogg', 'assets/audio/가을 바캉스.ogg', 'assets/audio/겨울 바캉스.ogg',
     'assets/audio/기적.ogg', 'assets/audio/뒷골목 산책.ogg', 'assets/audio/레온의 겨울.ogg',
@@ -646,8 +648,8 @@ class Component extends DCLogic {
     'assets/audio/결심의 밤.ogg', 'assets/audio/마녀의 이야기.ogg', 'assets/audio/슬픈 겨울.ogg',
     'assets/audio/시크릿 던전.ogg', 'assets/audio/첫 만남 그 겨울.ogg', 'assets/audio/축복의 빛.ogg',
     'assets/audio/평온한 일상.ogg', 'assets/audio/시작의 소녀.ogg', 'assets/audio/불타는 밤.ogg',
-    'assets/audio/레온과 소녀의 집.ogg', 'assets/audio/축제의 날.ogg', 'assets/audio/점술가의 천막.ogg',
-    'assets/audio/땀 흘리는 하루.ogg', 'assets/audio/공부하는 오후.ogg', 'assets/audio/열이 나는 날.ogg',
+    'assets/audio/레온과 소녀의 집.ogg', 'assets/audio/춘분제.ogg', 'assets/audio/점술가의 천막.ogg',
+    'assets/audio/일하자, 일하자!.ogg', 'assets/audio/공부하는 오후.ogg', 'assets/audio/열병.ogg',
     'assets/audio/던전 탐험.ogg', 'assets/audio/무술 대회.ogg', 'assets/audio/요리 대회.ogg',
     'assets/audio/무용 대회.ogg', 'assets/audio/웅변 대회.ogg', 'assets/audio/축제 광장의 만남.ogg',
     'assets/audio/밤의 숲길.ogg', 'assets/audio/뒷골목의 별.ogg', 'assets/audio/별의 날.ogg',
@@ -893,6 +895,7 @@ class Component extends DCLogic {
         const active = i === s.trackIndex;
         return {
           title: this.fileTitle(p),
+          recStyle: this.REC.includes(this.fileTitle(p)) ? "flex:none;padding:2px 7px;border-radius:999px;font-size:11px;line-height:1.4;font-family:'Gowun Dodum',sans-serif;background:#c9772f;color:#fff7e6;letter-spacing:.04em;" : 'display:none;',
           dl: this.res(p),
           dlName: this.fileTitle(p) + '.ogg',
           open: () => this.selectTrack(i),
