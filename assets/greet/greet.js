@@ -13,7 +13,7 @@
     { anim: 'Pr1_Salty', text: '다른 사람한테 보여주면 안 돼요!' },
     { anim: 'Pr1_Sad', text: '그럼 슬퍼할 거예요……' },
     { anim: 'Pr1_Normal', text: '그럼 천천히 둘러보세요.' },
-    { anim: 'Pr1_ShySmile', text: '항상 감사해요…… 헤헤.' },
+    { anim: 'Pr1_Happy', text: '후원자님 덕분에 제 이야기가 세상 밖으로 나올 수 있었어요! 항상 감사합니다!' },
   ];
 
   const css = `
