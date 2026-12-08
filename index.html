@@ -459,7 +459,7 @@
       </button>
       <button type="button" onClick="{{ goMusic }}" style="{{ tabMusicStyle }}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
-        음악함 <span style="opacity:.6; font-size:12px;">28</span>
+        음악함 <span style="opacity:.6; font-size:12px;">{{ trackCount }}</span>
       </button>
     </nav>
 
@@ -532,7 +532,7 @@
         </aside>
         <div style="flex:1 1 360px; min-width:300px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
-            <div style="display:inline-flex; align-items:center; gap:8px; padding:7px 16px; border-radius:99px; background:linear-gradient(180deg,#c79a4e,#a87a30); color:#fff7e2; font-family:'Gowun Batang',serif; font-weight:700; font-size:14px; box-shadow:0 5px 12px rgba(74,40,20,.22);">수록곡 28곡</div>
+            <div style="display:inline-flex; align-items:center; gap:8px; padding:7px 16px; border-radius:99px; background:linear-gradient(180deg,#c79a4e,#a87a30); color:#fff7e2; font-family:'Gowun Batang',serif; font-weight:700; font-size:14px; box-shadow:0 5px 12px rgba(74,40,20,.22);">수록곡 {{ trackCount }}곡</div>
           </div>
           <div style="display:grid; gap:9px;">
             <sc-for list="{{ tracks }}" as="t" hint-placeholder-count="10">
@@ -889,6 +889,7 @@ class Component extends DCLogic {
         cardStyle: `position:relative;display:flex;flex-direction:column;padding:11px 11px 4px;border:1px solid rgba(150,115,65,.25);border-radius:7px;background:linear-gradient(180deg,#fffaf0,#f7eed8);box-shadow:0 12px 24px rgba(120,85,40,.16);cursor:pointer;font:inherit;color:inherit;transform:rotate(${i % 2 ? 1.4 : -1.4}deg);transition:transform .2s ease, box-shadow .2s ease;`,
       })),
 
+      trackCount: String(this.TRACKS.length),
       tracks: this.TRACKS.map((p, i) => {
         const active = i === s.trackIndex;
         return {
