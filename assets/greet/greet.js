@@ -140,7 +140,7 @@
       backgroundColor: '#00000000',
       showControls: false,
       showLoading: false,
-      viewport: { x: -320, y: -640, width: 640, height: 950, padLeft: 0, padRight: 0, padTop: 0, padBottom: 0 },
+      viewport: { x: -250, y: -470, width: 500, height: 740, padLeft: 0, padRight: 0, padTop: 0, padBottom: 0 },
       success: (p) => {
         const data = p.skeleton.data;
         const skin = new spine.Skin('greet');
