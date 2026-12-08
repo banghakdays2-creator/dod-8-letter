@@ -21,7 +21,7 @@
     background:radial-gradient(circle at 50% 30%, rgba(255,250,236,.97), rgba(237,217,178,.96) 60%, rgba(214,184,130,.97));
     transition:opacity .5s ease, visibility .5s ease; cursor:pointer; user-select:none; -webkit-user-select:none; }
   #dod-greet.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
-  #dod-greet .g-stage { position:relative; flex:1 1 auto; width:min(560px,100%); min-height:0; opacity:0; transform:translateY(14px);
+  #dod-greet .g-stage { position:relative; flex:1 1 auto; width:min(460px,100%); min-height:0; max-height:min(600px,72vh); opacity:0; transform:translateY(14px);
     transition:opacity .6s ease, transform .6s ease; }
   #dod-greet.is-ready .g-stage { opacity:1; transform:none; }
   #dod-greet .g-spine { position:absolute; inset:0; }
